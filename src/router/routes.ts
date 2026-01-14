@@ -4,15 +4,104 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
-    children: [{ path: '', component: () => import('pages/IndexPage.vue') }],
+    meta: { requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'dashboard',
+        component: () => import('pages/DashboardPage.vue'),
+        meta: { title: 'Dashboard' }
+      },
+      {
+        path: 'properties',
+        name: 'properties',
+        component: () => import('pages/properties/PropertyListPage.vue'),
+        meta: { title: 'Imóveis' }
+      },
+      {
+        path: 'properties/create',
+        name: 'property-create',
+        component: () => import('pages/properties/PropertyFormPage.vue'),
+        meta: { title: 'Cadastrar Imóvel' }
+      },
+      {
+        path: 'properties/:id',
+        name: 'property-detail',
+        component: () => import('pages/properties/PropertyDetailPage.vue'),
+        meta: { title: 'Detalhes do Imóvel' }
+      },
+      {
+        path: 'properties/:id/edit',
+        name: 'property-edit',
+        component: () => import('pages/properties/PropertyFormPage.vue'),
+        meta: { title: 'Editar Imóvel' }
+      },
+      {
+        path: 'clients',
+        name: 'clients',
+        component: () => import('pages/clients/ClientListPage.vue'),
+        meta: { title: 'Clientes' }
+      },
+      {
+        path: 'clients/create',
+        name: 'client-create',
+        component: () => import('pages/clients/ClientFormPage.vue'),
+        meta: { title: 'Cadastrar Cliente' }
+      },
+      {
+        path: 'clients/:id',
+        name: 'client-detail',
+        component: () => import('pages/clients/ClientDetailPage.vue'),
+        meta: { title: 'Detalhes do Cliente' }
+      },
+      {
+        path: 'leads',
+        name: 'leads',
+        component: () => import('pages/leads/LeadListPage.vue'),
+        meta: { title: 'Leads' }
+      },
+      {
+        path: 'leads/create',
+        name: 'lead-create',
+        component: () => import('pages/leads/LeadFormPage.vue'),
+        meta: { title: 'Cadastrar Lead' }
+      },
+      {
+        path: 'leads/:id',
+        name: 'lead-detail',
+        component: () => import('pages/leads/LeadDetailPage.vue'),
+        meta: { title: 'Detalhes do Lead' }
+      },
+      {
+        path: 'users',
+        name: 'users',
+        component: () => import('pages/UsersPage.vue'),
+        meta: { title: 'Usuários', requiresAdmin: true }
+      },
+      {
+        path: 'profile',
+        name: 'profile',
+        component: () => import('pages/ProfilePage.vue'),
+        meta: { title: 'Perfil' }
+      }
+    ]
   },
-
-  // Always leave this as last one,
-  // but you can also remove it
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('pages/auth/LoginPage.vue'),
+    meta: { title: 'Login' }
+  },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('pages/auth/RegisterPage.vue'),
+    meta: { title: 'Cadastro' }
+  },
   {
     path: '/:catchAll(.*)*',
-    component: () => import('pages/ErrorNotFound.vue'),
-  },
+    component: () => import('pages/ErrorNotFound.vue')
+  }
 ];
 
 export default routes;

@@ -1,7 +1,8 @@
-import { defineBoot } from '#q-app/wrappers';
-import axios, { type AxiosInstance } from 'axios';
+import { boot } from 'quasar/wrappers';
+import type { AxiosInstance } from 'axios';
+import axios from 'axios';
 
-declare module 'vue' {
+declare module '@vue/runtime-core' {
   interface ComponentCustomProperties {
     $axios: AxiosInstance;
     $api: AxiosInstance;
@@ -10,13 +11,10 @@ declare module 'vue' {
 
 // Be careful when using SSR for cross-request state pollution
 // due to creating a Singleton instance here;
-// If any client changes this (global) instance, it might be a
-// good idea to move this instance creation inside of the
-// "export default () => {}" function below (which runs individually
-// for each client)
-const api = axios.create({ baseURL: 'https://api.example.com' });
+// if not running SSR, feel free to change the export into a default export.
+const api = axios.create({ baseURL: 'http://localhost:3000/api' }); // <-- Certifique-se que a porta é 3000
 
-export default defineBoot(({ app }) => {
+export default boot(({ app }) => {
   // for use inside Vue files (Options API) through this.$axios and this.$api
 
   app.config.globalProperties.$axios = axios;
